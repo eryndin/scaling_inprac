@@ -1,2 +1,5 @@
 cv_baseline_sgd/data/
 __pycache__/
+merge.sh
+cv_baseline_sgd/merged.py
+.gitignore
