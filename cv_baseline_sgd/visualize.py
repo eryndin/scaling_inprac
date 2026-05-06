@@ -26,6 +26,7 @@ def plot_training_results(histories: list[dict], save_name: str = 'result'):
         ax_loss.set_title('Loss')
         ax_loss.set_xlabel('Epoch')
         ax_loss.set_ylabel('Loss')
+        ax_loss.set_yscale('log')
         ax_loss.legend()
 
 

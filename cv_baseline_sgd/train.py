@@ -38,13 +38,15 @@ def run_epoch(model, loader, criterion, optimizer, device, training: bool):
  
 def train_model(model, train_loader, test_loader, num_epochs, device):
     criterion = nn.CrossEntropyLoss()
-    optimizer = optim.SGD(model.parameters(), lr=LEARNING_RATE)
+    optimizer = optim.SGD(model.parameters(), lr=LEARNING_RATE, momentum=0.9, weight_decay=1e-4)
+    scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs)
  
     history = {
         'train_loss': [],
         'train_accuracy': [],
         'test_loss': [],
         'test_accuracy': [],
+        'lr' : []
     }
  
     for epoch in range(num_epochs):
@@ -54,18 +56,23 @@ def train_model(model, train_loader, test_loader, num_epochs, device):
             model, train_loader, criterion, optimizer, device, training=True)
         test_loss, test_acc = run_epoch(
             model, test_loader, criterion, optimizer, device, training=False)
+
+        scheduler.step()
  
+        current_lr = optimizer.param_groups[0]['lr']
+
         history['train_loss'].append(train_loss)
         history['train_accuracy'].append(train_acc)
         history['test_loss'].append(test_loss)
         history['test_accuracy'].append(test_acc)
- 
+        history['lr'].append(current_lr)
+
         epoch_time = time.time() - start_time
-        print('=' * 120)
-        print(f"  Эпоха [{epoch + 1}/{num_epochs}]  |  "
+        print('=' * 130)
+        print(f"  Эпоха [{epoch+1}/{num_epochs}]  |  "
               f"Train Loss: {train_loss:.4f}  Train Acc: {train_acc:.4f}  |  "
-              f"Test Loss:  {test_loss:.4f}  Test Acc:  {test_acc:.4f}  |  "
-              f"Время: {epoch_time:.1f} сек")
-        print('=' * 120)
+              f"Test Loss: {test_loss:.4f}  Test Acc: {test_acc:.4f}  |  "
+              f"LR: {current_lr:.6f}  |  Время: {epoch_time:.1f} сек")
+        print('=' * 130)
  
     return history

@@ -49,4 +49,4 @@ histories = [
     {'label': 'Food101',  'color': 'red',    **food101_history},
 ]
 
-plot_training_results(histories, save_name='sgd_baseline')
+plot_training_results(histories, save_name='sgd_momentum+aug+scheduler')

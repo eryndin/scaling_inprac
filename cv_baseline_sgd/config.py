@@ -1,7 +1,7 @@
 BATCH_SIZE = 64
 LEARNING_RATE = 0.01
 
-NUM_EPOCHS = [1, 0, 0]
+NUM_EPOCHS = [300, 300, 0]
 
 DATA_ROOT = "./data"
 RESULT_ROOT = "./results/"
